@@ -1,0 +1,61 @@
+body{
+  padding-inline: 1%;
+}
+
+.header{
+  background: red;
+  padding-block: 1%;
+}
+
+.METtitle{
+  text-align: center;
+  color: white;
+}
+
+.options{
+  display: flex;
+  flex-direction: row;
+  height: 50px;
+  gap: 10px;
+  /* flex-grow: 10;
+
+  /* align-items: start; */
+}
+
+#topics{
+  flex-grow: 1;
+  text-align: center;
+  font-size: medium;
+}
+
+#box{
+  flex-grow: 14;
+  font-size: larger;
+  text-indent: 10px;
+}
+
+#search{
+  flex-grow: 2;
+  font-size: medium
+}
+
+.footer{
+  display: grid;
+  grid-template-columns: 8fr 2fr 1fr;
+  /* margin-inline: 25px; */
+  background: red;
+}
+
+.footer-info{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 2fr;
+  color: white;
+  padding-inline: 25px;
+}
+
+.footer-copyright{
+  grid-column-start: 9;
+  grid-column-end: 12;
+  color: white;
+  padding-inline: 25px;
+}
