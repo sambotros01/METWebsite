@@ -113,7 +113,6 @@ async function searchReset(query){
   }, 5000)
 
   return query;
-
 }
 
 // async function getDatafromID()
@@ -177,18 +176,19 @@ userTextInput.addEventListener('keypress', function(event){
     objectIDArray = callObjects(api)
       .then(data => {return data.objectIDs})
       .then(dataObjects => {return filterData(dataObjects)})
+      update();
 
     //reset entry
     userTextInput.value = '';
   }
 });
 
-userTextInput.addEventListener('keypress', function(unit){
-  if (unit.keyCode == 13){
-    update();
-    return;
-  }
-})
+// userTextInput.addEventListener('keypress', function(unit){
+//   if (unit.keyCode == 13 ){
+
+//     return;
+//   }
+// })
 
 //search button conditions
 searchButton.addEventListener('click', function(){
@@ -207,6 +207,7 @@ searchButton.addEventListener('click', function(){
     objectIDArray = callObjects(api)
     .then(data => {return data.objectIDs})
     .then(dataObjects => {return filterData(dataObjects)})
+    update()
   }
 });
 
