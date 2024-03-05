@@ -11,36 +11,15 @@ let artDataURL = 'https://collectionapi.metmuseum.org/public/collection/v1/objec
 let searchDataURL = ''
 
 //create object array
-var objectID = Array.apply(null, {length: 255}).map(Number.call, Number);
+var defaultObjectID = [435882, 438815, 437299, 437654, 248499, 436106, 437097, 435984, 437891, 436535, 438817, 469844]
 
 //Unfiltered Result
-let objectPromiseArray = objectID.map(x => {
-  return fetch(artDataURL + (x+1))
+let objectPromiseArray = defaultObjectID.map(x => {
+  return fetch(artDataURL + (x))
   .then(response => response.json())
 });
 
 Promise.all(objectPromiseArray)
-       .then(allData => {return allData.filter(y => !(y.message))})
-       .then(allData2 => {return allData2.filter(y => (y.primaryImage.length > 5))})
-       .then(allData3 => {return allData3.filter(y => (y.artistDisplayName.length > 3))})
-       .then(allData4 => {return allData4.filter(y => (y.department.length > 3))})
-       .then(filterData => {return filterData.slice(0, 50)})
-       .then(selectData => {
-        let sD2 = []; //Select specific unique images for the default page
-        sD2[0] = selectData[0];
-        sD2[1] = selectData[1];
-        sD2[2] = selectData[3];
-        sD2[3] = selectData[5];
-        sD2[4] = selectData[8];
-        sD2[5] = selectData[10];
-        sD2[6] = selectData[18];
-        sD2[7] = selectData[20];
-        sD2[8] = selectData[27];
-        sD2[9] = selectData[31];
-        sD2[10] = selectData[32];
-        sD2[11] = selectData[33];
-        return sD2;
-       })
        .then(insertData => {return insertData.forEach((x, index) => {
           var idName = 'image' + (index +1)
           var newImageElement = document.getElementById(idName);
@@ -105,17 +84,23 @@ async function callObjects(fullURL){
   return object;
 }
 
+async function searchReset(query){
+  // const next = await filterData(allData);
+  setTimeOut(() => {
+    query = '';
+  }, 5000)
+
+  return query;
+
+}
+
 // async function getDatafromID()
 
 async function filterData(allData){
-  // console.log('entry point: ', allData)
   allData = allData.slice(0,500);
-  // console.log('Chopped Data: ', allData.length)
     let objectPromiseArray = allData.map((x) => {
-      console.log('Test1: ', x)
       return fetch(artDataURL + x)
       .then(response => response.json())
-      // .then(huh => console.log('Test3: ', huh))
     });
 
 
@@ -154,8 +139,18 @@ userTextInput.addEventListener('keypress', function(event){
     objectIDArray = callObjects(api)
       .then(data => {return data.objectIDs})
       .then(dataObjects => {return filterData(dataObjects)})
+
+    //reset entry
+    userTextInput.value = '';
   }
 });
+
+userTextInput.addEventListener('keypress', function(unit){
+  if (unit.keyCode == 13){
+    update();
+    return;
+  }
+})
 
 //search button conditions
 searchButton.addEventListener('click', function(){
@@ -174,5 +169,46 @@ searchButton.addEventListener('click', function(){
     objectIDArray = callObjects(api)
     .then(data => {return data.objectIDs})
     .then(dataObjects => {return filterData(dataObjects)})
+
+    // setTimeOut(() => {
+    //   query = '';
+    // }, 5000)
+    // // //reset entry
+    // // userTextInput.value = '';
   }
 });
+
+// // Progress Bar
+// var i = 0;
+// function move() {
+//   if (i == 0) {
+//     i = 1;
+//     var elem = document.getElementById("myBar");
+//     var width = 1;
+//     var id = setInterval(frame, 10);
+//     function frame() {
+//       if (width >= 100) {
+//         clearInterval(id);
+//         i = 0;
+//       } else {
+//         width++;
+//         elem.style.width = width + "%";
+//       }
+//     }
+//   }
+// }
+
+function update() {
+  var element = document.getElementById("myProgress");
+  var width = 1;
+  var identity = setInterval(scene, 100);
+  function scene() {
+    if (width >= 100) {
+      clearInterval(identity);
+    } else {
+      width++;
+      element.style.width = width + '%';
+      element.innerHTML = width * 1  + '%';
+    }
+  }
+}
