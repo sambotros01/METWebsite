@@ -99,11 +99,40 @@ function createURL(field, text){
     return fullURL;
   }
 
-function callObjects(fullURL){
-  return fetch(fullURL)
-  .then(response => response.json)
-  .then(data => data.objectIDs)
-  .then(x => console.log('in the function:', x))
+async function callObjects(fullURL){
+  const response = await fetch(fullURL);
+  const objectData = await response.json();
+  let object = await objectData;
+  return object;
+}
+
+async function filterData(allData){
+    let objectPromiseArray = allData.map(x => {
+      return fetch(artDataURL + (x+1))
+      .then(response => response.json())
+    });
+
+    Promise.all(objectPromiseArray)
+           .then(allData2 => {return allData2.filter(y => (y.primaryImage.length > 5))})
+           .then(allData3 => {return allData3.filter(y => (y.artistDisplayName.length > 3))})
+           .then(allData4 => {return allData4.filter(y => (y.department.length > 3))})
+           .then(filterData => {return filterData.slice(0, 12)})
+           .then(x => console.log('huh: ', x))
+          //  .then(insertData => {return insertData.forEach((x, index) => {
+          //     var idName = 'image' + (index +1)
+          //     var newImageElement = document.getElementById(idName);
+          //     newImageElement.innerHTML = x.primaryImage;
+          //     newImageElement.src = x.primaryImage;
+          //  })})
+
+
+  // fetch(fullURL)
+  // .then(response => response.json())
+  // .then(data => {
+  //   objects['IDs'] = data['ObjectIDs'];
+  //   return objects;
+  // })
+  // .then(x => console.log('objects: ', x))
 
 }
 
@@ -125,9 +154,9 @@ userTextInput.addEventListener('keypress', function(event){
   // }
   else if(event.keyCode == 13 && query.trim() !== ""){
     api = createURL(field.value, query);
-    console.log('Full URL: ', api);
-    objectIDArray = callObjects(api);
-    console.log('what are we getting:'. objectIDArray);
+    objectIDArray = callObjects(api).then(data => {return data.objectIDs}).then(filter => {return filterData(filter)}).then(data => console.log('what: ', data) )
+    // then(cutData => cutData.slice(0,12))
+
   }
 });
 
