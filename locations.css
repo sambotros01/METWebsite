@@ -1,0 +1,86 @@
+body{
+  padding-inline: 1%;
+}
+
+.header{
+  background: red;
+  padding-block: 1%;
+  display: grid;
+  grid-template-columns: 200px 1fr 100px;
+}
+
+.METtitle{
+  display: flex;
+  justify-content: center;
+  /* text-align: center; */
+  color: white;
+  padding-right: 100px;
+  font-size: 50px;
+}
+
+.logo{
+  max-width: 200px;
+  padding-left: 10px;
+}
+
+.homeLink{
+  background-color: transparent;
+  font-size: 25px;
+  color: white;
+  margin-right: 35px;
+  margin-top: 40px;
+  max-height: 100px;
+}
+
+.pic{
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.places{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.footer{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* margin-inline: 25px; */
+  background: red;
+}
+
+.footer-info{
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  justify-content: space-between;
+  color: white;
+  padding-inline: 25px;
+}
+
+.footer-copyright{
+  display: flex;
+  flex-direction: row-reverse;
+  color: white;
+  padding-inline: 25px;
+}
+
+a{
+  text-decoration: none !important;
+  padding-top: 15px;
+  color: white;
+}
+
+.info{
+  font-size: 35px;
+  padding-inline: 150px;
+  text-align: justify;
+}
+
+.locations{
+  font-weight: bolder;
+  font-size: 50px;
+  text-align: center;
+}

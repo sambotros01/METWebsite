@@ -71,3 +71,32 @@
       //     newImageElement.innerHTML = x.primaryImage;
       //     newImageElement.src = x.primaryImage;
       //  })})
+
+// ------------ working CSS -------------- //
+  // div class = 'results'>
+  //   <div class="outer-grid">
+  //     <div class="inner-grid">
+  //       <div class = 'image-container'>
+  //         <img class = 'image' id = 'image1'/>
+  //         <div class = 'image-overlay'>
+  //           <p>Test</p>
+  //         </div>
+  //       </div>
+  //       <img class = 'image' id = 'image2'/>
+  //       <img class = 'image' id = 'image3'/>
+  //       <img class = 'image' id = 'image4'/>
+  //     </div>
+  //     <div class="inner-grid">
+  //       <img class = 'image' id = 'image5'/>
+  //       <img class = 'image' id = 'image6'/>
+  //       <img class = 'image' id = 'image7'/>
+  //       <img class = 'image' id = 'image8'/>
+  //     </div>
+  //     <div class="inner-grid">
+  //       <img class = image id = 'image9'/>
+  //       <img class = image id = 'image10'/>
+  //       <img class = image id = 'image11'/>
+  //       <img class = image id = 'image12'/>
+  //     </div>
+  //  </div>
+  // </div>
