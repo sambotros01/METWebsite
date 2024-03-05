@@ -95,7 +95,6 @@ function createURL(field, text){
       searchURL = 'https://collectionapi.metmuseum.org/public/collection/v1/search?q='
       fullURL = searchURL + text;
     }
-
     return fullURL;
   }
 
@@ -106,34 +105,32 @@ async function callObjects(fullURL){
   return object;
 }
 
+// async function getDatafromID()
+
 async function filterData(allData){
-    let objectPromiseArray = allData.map(x => {
-      return fetch(artDataURL + (x+1))
+  // console.log('entry point: ', allData)
+  allData = allData.slice(0,500);
+  // console.log('Chopped Data: ', allData.length)
+    let objectPromiseArray = allData.map((x) => {
+      console.log('Test1: ', x)
+      return fetch(artDataURL + x)
       .then(response => response.json())
+      // .then(huh => console.log('Test3: ', huh))
     });
 
+
     Promise.all(objectPromiseArray)
-           .then(allData2 => {return allData2.filter(y => (y.primaryImage.length > 5))})
-           .then(allData3 => {return allData3.filter(y => (y.artistDisplayName.length > 3))})
-           .then(allData4 => {return allData4.filter(y => (y.department.length > 3))})
-           .then(filterData => {return filterData.slice(0, 12)})
-           .then(x => console.log('huh: ', x))
-          //  .then(insertData => {return insertData.forEach((x, index) => {
-          //     var idName = 'image' + (index +1)
-          //     var newImageElement = document.getElementById(idName);
-          //     newImageElement.innerHTML = x.primaryImage;
-          //     newImageElement.src = x.primaryImage;
-          //  })})
-
-
-  // fetch(fullURL)
-  // .then(response => response.json())
-  // .then(data => {
-  //   objects['IDs'] = data['ObjectIDs'];
-  //   return objects;
-  // })
-  // .then(x => console.log('objects: ', x))
-
+      .then(allData => {return allData.filter(y => !(y.message))})
+      .then(allData2 => {return allData2.filter(y => (y.primaryImage.length > 5))})
+      // .then(allData3 => {return allData3.filter(y => (y.artistDisplayName.length > 3))})
+      // .then(allData4 => {return allData4.filter(y => (y.department.length > 3))})
+      .then(filterData => {return filterData.slice(0, 12)})
+      .then(insertData => {return insertData.forEach((x, index) => {
+              var idName = 'image' + (index +1)
+              var newImageElement = document.getElementById(idName);
+              newImageElement.innerHTML = x.primaryImage;
+              newImageElement.src = x.primaryImage;
+           })})
 }
 
 //search bar conditions
@@ -154,9 +151,9 @@ userTextInput.addEventListener('keypress', function(event){
   // }
   else if(event.keyCode == 13 && query.trim() !== ""){
     api = createURL(field.value, query);
-    objectIDArray = callObjects(api).then(data => {return data.objectIDs}).then(filter => {return filterData(filter)}).then(data => console.log('what: ', data) )
-    // then(cutData => cutData.slice(0,12))
-
+    objectIDArray = callObjects(api)
+      .then(data => {return data.objectIDs})
+      .then(dataObjects => {return filterData(dataObjects)})
   }
 });
 
@@ -173,7 +170,9 @@ searchButton.addEventListener('click', function(){
     return;
   }
   else if(query.trim() !== ""){
-    api = createURL(field.value, query)
-    console.log(api);
+    api = createURL(field.value, query);
+    objectIDArray = callObjects(api)
+    .then(data => {return data.objectIDs})
+    .then(dataObjects => {return filterData(dataObjects)})
   }
 });
