@@ -7,16 +7,13 @@ let userTextInput = document.querySelector('#box');
 //get MET art data
 let artDataURL = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/';
 
+//get search art data
+let searchDataURL = ''
+
 //create object array
 var objectID = Array.apply(null, {length: 255}).map(Number.call, Number);
 
-
-//Unfiltered Result: All indexes that have an image
-var defaultResultIndex = [];
-var count = 0;
-var allDefaultImages = [];
-var defaultObject = {};
-
+//Unfiltered Result
 let objectPromiseArray = objectID.map(x => {
   return fetch(artDataURL + (x+1))
   .then(response => response.json())
@@ -45,79 +42,109 @@ Promise.all(objectPromiseArray)
         return sD2;
        })
        .then(insertData => {return insertData.forEach((x, index) => {
-          var newImageElement = document.getElementById('image' + (index + 1));
+          var idName = 'image' + (index +1)
+          var newImageElement = document.getElementById(idName);
           newImageElement.innerHTML = x.primaryImage;
           newImageElement.src = x.primaryImage;
        })})
 
-// function displayImagesDefault(data){
-//   var newImage = document.getElementBy
+// Create the URL to reach into the API
+function createURL(field, text){
+  text = text.replace(/\s/g, '')
+  let searchURL = '';
+  let fullURL = ''
 
-// }
+    if(field == 'title'){
+      searchURL = 'https://collectionapi.metmuseum.org/public/collection/v1/search?q=';
+      fullURL = searchURL + text;
+    }
+    else if(field == 'artist'){
+      searchURL = 'https://collectionapi.metmuseum.org/public/collection/v1/search?artistOrCulture=true&q=';
+      fullURL = searchURL + text;
+    }
+    else if(field == 'department'){
+      var depID = 0;
+      if(text == 'AmericanDecorativeArts'){depID = 1}
+      else if(text == 'AncientNearEasternArt'){depID = 3}
+      else if(text == 'ArmsandArmour'){depID = 4}
+      else if(text == 'ArtsofAfrica,Oceania,andtheAmericas'){depID = 5}
+      else if(text == 'AsianArt'){depID = 6}
+      else if(text == 'TheCloisters'){depID = 7}
+      else if(text == 'TheCostume Institute'){depID = 8}
+      else if(text == 'DrawingsandPrints'){depID = 9}
+      else if(text == 'EgyptianArt'){depID = 10}
+      else if(text == 'EuropeanPaintings'){depID = 11}
+      else if(text == 'EuropeanSculptureandDecorativeArts'){depID = 12}
+      else if(text == 'GreekandRomanArt'){depID = 13}
+      else if(text == 'IslamicArt'){depID = 14}
+      else if(text == 'TheRobertLehmanCollection'){depID = 15}
+      else if(text == 'TheLibraries'){depID = 16}
+      else if(text == 'MedievalArt'){depID = 17}
+      else if(text == 'MusicalInstruments'){depID = 18}
+      else if(text == 'Photographs'){depID = 19}
+      else if(text == 'ModernArt'){depID = 21}
+      else if(depID == 0){
+        throw new Error('Invalid Department Entry')
+      }
 
+      searchURL = `https://collectionapi.metmuseum.org/public/collection/v1/search?departmentId=${depID}&q=`;
+      fullURL = searchURL + text;
+      }
 
-//        .then(imageURL => {
-//         var newImageElement = document.getElementByClass('image');
-//         newImageElement.innerHTML = '';
-//         newImageElement.appendChild(imageURL.primaryImage)
-        // let imageInput = document.createElement("div");
-        // imageInput.className = 'inner-grid';
-        // imageImqge.innerHTML = `${imageURL.primaryImage}`
-        // imageInput.getElementById('inner-grid').appendChild(imageInput)
-      //  })
-      //  .then(test => console.log('Test2: ', test))
-      //  .then(pullInfo => {return pullInfo.forEach(user => {
-      //   const markup = `<li>${user.primaryImage}</li>`
-      //   document.querySelector('ul').insertAdjacentHTML('beforeend', markup);
-      //  })})
+    else if(field == 'all'){
+      searchURL = 'https://collectionapi.metmuseum.org/public/collection/v1/search?q='
+      fullURL = searchURL + text;
+    }
 
+    return fullURL;
+  }
 
-// for (let i = 0; i < defaultResultIndex.length; i++){
-//   fetch(artDataURL + defaultResultIndex[i])
-//   console.log('I am here')
-//   .then(response => response.json())
-//   .then(see => console.log(see))
-//   .then(imageData => {
-//     defaultObject['title'] = imageData.title;
-//     defaultObject['artist'] = imageData.artistDisplayName;
-//     defaultObject['department'] = imageData.department;
-//     defaultObject['image'] = imageData.primaryImage;
-//     allDefaultImages.push(defaultObject)
-//   })
-//   .then(see => console.log(see))
-// }
+function callObjects(fullURL){
+  return fetch(fullURL)
+  .then(response => response.json)
+  .then(data => data.objectIDs)
+  .then(x => console.log('in the function:', x))
 
-// console.log('Object: ', defaultObject);
-// console.log('Object: ', allDefaultImages);
-
-
-
-//   fetch(artDataURL + objectID)
+}
 
 //search bar conditions
 userTextInput.addEventListener('keypress', function(event){
   let query = userTextInput.value;
-  console.log(query)
-  if(event.keyCode == 13 && query.trim() == ""){
-    alert('Please select a search criteria')
+  let field = document.querySelector('#topics')
+  if(event.keyCode == 13 && query.trim() == "" && field.value == 'all'){
+    alert('Please select a search field and type an input')
     return;
   }
-  else if(event.keyCode == 13 && query.trim() !== ""){
-    alert('Successful input')
+  else if(event.keyCode == 13 && query.trim() == "" && field.value !== 'all'){
+    alert('Please type an input for the selected search field')
     return;
+  }
+  // else if(event.keyCode == 13 && query.trim() !== "" && field.value == 'all'){
+  //   alert('Please select a search field for the input')
+  //   return;
+  // }
+  else if(event.keyCode == 13 && query.trim() !== ""){
+    api = createURL(field.value, query);
+    console.log('Full URL: ', api);
+    objectIDArray = callObjects(api);
+    console.log('what are we getting:'. objectIDArray);
   }
 });
 
 //search button conditions
-searchButton.addEventListener('click', function(event){
+searchButton.addEventListener('click', function(){
   let query = userTextInput.value;
-  console.log(query)
-  if(query.trim() == ""){
-    alert('Please select a search criteria')
+  let field = document.querySelector('#topics')
+  if(query.trim() == "" && field.value == 'all'){
+    alert('Please select a search field and type an input')
+    return;
+  }
+  else if(query.trim() == "" && field.value !== 'all'){
+    alert('Please type an input for the selected search field')
     return;
   }
   else if(query.trim() !== ""){
-    alert('Successful input')
-    return;
+    api = createURL(field.value, query)
+    console.log(api);
   }
 });
