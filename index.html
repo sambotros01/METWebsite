@@ -6,12 +6,17 @@
   <title>Project 1</title>
   <link rel="stylesheet" href="./main.css">
 <body>
+
 </head>
 <header>
   <div class = 'header'>
     <h1 class = 'METtitle'>Welcome to the Metropolitan Museum of Art Repository</h1>
   </div>
 </header>
+
+<!-- <div id="loading">
+  <img id="loading-image" src="img/loading.gif" alt="Loading..." />
+</div> -->
 
   <!-- <label for="options">Choose a c:</label> -->
   <div class = 'searchBar'>
@@ -26,33 +31,72 @@
       <input class = 'searchBox' id = 'box' type = 'text' value="" placeholder="Search Here"/>
       <button class = 'searchButton' id = 'search' type = button onclick = 'update()'>Search</button>
     </div>
-    <br><br>
+    <br>
     <div id="myProgress">
       <div id="myBar"></div>
     </div>
   </div>
 
-  <div class = 'results'>
-    <div class="outer-grid">
-      <div class="inner-grid">
-        <img class = image id = 'image1'/>
-        <img class = image id = 'image2'/>
-        <img class = image id = 'image3'/>
-        <img class = image id = 'image4'/>
-      </div>
-      <div class="inner-grid">
-        <img class = image id = 'image5'/>
-        <img class = image id = 'image6'/>
-        <img class = image id = 'image7'/>
-        <img class = image id = 'image8'/>
-      </div>
-      <div class="inner-grid">
-        <img class = image id = 'image9'/>
-        <img class = image id = 'image10'/>
-        <img class = image id = 'image11'/>
-        <img class = image id = 'image12'/>
-      </div>
-   </div>
+  <div class = 'gallery'>
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image1'/>
+          <div class = 'image-overlay' id = 'image1over'></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image2'/>
+          <div class = 'image-overlay' id = 'image2over'></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image3'/>
+          <div class = 'image-overlay' id = 'image3over'></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image4'/>
+          <div class = 'image-overlay' id = image4over></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image5'/>
+          <div class = 'image-overlay' id = image5over></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image6'/>
+          <div class = 'image-overlay' id = image6over></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image7'/>
+          <div class = 'image-overlay' id = image7over></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image8'/>
+          <div class = 'image-overlay' id = image8over></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image9'/>
+          <div class = 'image-overlay' id = image9over></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image10'/>
+          <div class = 'image-overlay' id = image10over></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image11'/>
+          <div class = 'image-overlay' id = image11over></div>
+        </div>
+
+        <div class = 'image-container'>
+          <img class = 'image' id = 'image12'/>
+          <div class = 'image-overlay' id = image12over></div>
+        </div>
   </div>
 
   <footer>
@@ -71,6 +115,7 @@
 
 
   <script src="./index.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 </body>
 
 

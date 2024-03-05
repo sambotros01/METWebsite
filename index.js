@@ -22,10 +22,30 @@ let objectPromiseArray = defaultObjectID.map(x => {
 Promise.all(objectPromiseArray)
        .then(insertData => {return insertData.forEach((x, index) => {
           var idName = 'image' + (index +1)
+          var idName2 = 'image' + (index+1) + 'over';
           var newImageElement = document.getElementById(idName);
           newImageElement.innerHTML = x.primaryImage;
           newImageElement.src = x.primaryImage;
+
+          const title = document.createElement('p');
+          if (x.title.length < 3){
+            x.title = 'Unknown'
+          }
+          const titleNode = document.createTextNode(x.title);
+          title.appendChild(titleNode);
+          const element = document.getElementById(idName2)
+          element.appendChild(title);
+
+          const artist = document.createElement('p');
+          if (x.artistDisplayName.length < 3){
+            x.artistDisplayName = 'Unknown'
+          }
+          const artistNode = document.createTextNode(x.artistDisplayName);
+          artist.appendChild(artistNode);
+          const element2 = document.getElementById(idName2)
+          element2.appendChild(artist);
        })})
+
 
 // Create the URL to reach into the API
 function createURL(field, text){
@@ -112,6 +132,8 @@ async function filterData(allData){
       .then(filterData => {return filterData.slice(0, 12)})
       .then(insertData => {return insertData.forEach((x, index) => {
               var idName = 'image' + (index +1)
+              console.log('data: ', x);
+              console.log('idName2: ', idName);
               var newImageElement = document.getElementById(idName);
               newImageElement.innerHTML = x.primaryImage;
               newImageElement.src = x.primaryImage;
@@ -169,34 +191,8 @@ searchButton.addEventListener('click', function(){
     objectIDArray = callObjects(api)
     .then(data => {return data.objectIDs})
     .then(dataObjects => {return filterData(dataObjects)})
-
-    // setTimeOut(() => {
-    //   query = '';
-    // }, 5000)
-    // // //reset entry
-    // // userTextInput.value = '';
   }
 });
-
-// // Progress Bar
-// var i = 0;
-// function move() {
-//   if (i == 0) {
-//     i = 1;
-//     var elem = document.getElementById("myBar");
-//     var width = 1;
-//     var id = setInterval(frame, 10);
-//     function frame() {
-//       if (width >= 100) {
-//         clearInterval(id);
-//         i = 0;
-//       } else {
-//         width++;
-//         elem.style.width = width + "%";
-//       }
-//     }
-//   }
-// }
 
 function update() {
   var element = document.getElementById("myProgress");
@@ -208,6 +204,7 @@ function update() {
     } else {
       width++;
       element.style.width = width + '%';
+      element.style.color = "#FFFFFF"
       element.innerHTML = width * 1  + '%';
     }
   }
