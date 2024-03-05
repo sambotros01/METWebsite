@@ -28,6 +28,7 @@ Promise.all(objectPromiseArray)
           newImageElement.src = x.primaryImage;
 
           const title = document.createElement('p');
+          title.id = "TitleText" + (index+1);
           if (x.title.length < 3){
             x.title = 'Unknown'
           }
@@ -37,6 +38,7 @@ Promise.all(objectPromiseArray)
           element.appendChild(title);
 
           const artist = document.createElement('p');
+          artist.id = "ArtistText" + (index+1);
           if (x.artistDisplayName.length < 3){
             x.artistDisplayName = 'Unknown'
           }
@@ -132,11 +134,25 @@ async function filterData(allData){
       .then(filterData => {return filterData.slice(0, 12)})
       .then(insertData => {return insertData.forEach((x, index) => {
               var idName = 'image' + (index +1)
-              console.log('data: ', x);
-              console.log('idName2: ', idName);
+              var idName2 = 'image' + (index+1) + 'over';
+
               var newImageElement = document.getElementById(idName);
               newImageElement.innerHTML = x.primaryImage;
               newImageElement.src = x.primaryImage;
+
+              if (x.title.length < 3){
+                x.title = 'Unknown'
+              }
+
+              if (x.artistDisplayName.length < 3){
+                x.artistDisplayName = 'Unknown'
+              }
+
+              var textID = 'TitleText' + (index+1);
+              var artistID = 'ArtistText' + (index+1);
+
+              document.getElementById(textID).innerHTML = x.title;
+              document.getElementById(artistID).innerHTML = x.artistDisplayName;
            })})
 }
 
